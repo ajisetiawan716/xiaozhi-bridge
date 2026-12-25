@@ -1,0 +1,23 @@
+services:
+  xiaozhi-bridge:
+    build: .
+    container_name: xiaozhi-bridge
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - PULSE_SERVER=unix:/run/pulse/native
+      - PYTHONUNBUFFERED=1
+    ports:
+      - "8085:8085"
+    volumes:
+      - /run/pulse:/run/pulse
+      - ./tmp:/tmp/xiaozhi
+      - /etc/asound.conf:/etc/asound.conf:ro
+    devices:
+      - /dev/snd:/dev/snd
+    group_add:
+      - audio
+    mem_limit: 192m
+    memswap_limit: 192m
+    cpus: 0.75
+    command: ["python", "-u", "server.py"]
